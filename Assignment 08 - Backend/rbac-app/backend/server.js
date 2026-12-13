@@ -61,6 +61,10 @@ app.use((err, req, res, next) => {
   }
 
   if (err.code === 11000) {
+    if (err.keyPattern && err.keyPattern.email)
+      return fail(res, 409, "EMAIL_ALREADY_EXISTS", "Email đã được sử dụng.");
+    if (err.keyPattern && err.keyPattern.code)
+      return fail(res, 409, "ROLE_CODE_EXISTS", "Mã role đã tồn tại.");
     return fail(res, 409, "CONFLICT", "Dữ liệu bị trùng.");
   }
 
